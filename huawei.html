@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Volver a MMG Performance</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #17171a; color: #f3ecd8; margin: 0; padding: 2rem 1.25rem; text-align: center; }
+    a.boton { display: inline-block; margin-top: 1.5rem; padding: .9rem 1.6rem; border-radius: .6rem; background: #c9a24a; color: #17171a; font-weight: 700; text-decoration: none; }
+    p { max-width: 28rem; margin: 1rem auto; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <h1>MMG Performance</h1>
+  <p id="mensaje">Huawei ha terminado. Volviendo a la app…</p>
+  <a id="volver" class="boton" href="mmgperformance://huawei-health">Abrir MMG Performance</a>
+  <p><small>Esta página solo reenvía el resultado de Huawei a tu app. No guarda nada ni contiene claves.</small></p>
+  <script>
+    // Reenvía tal cual el código y el estado (?code=...&state=... o ?error=...) al enlace profundo de la app.
+    var destino = "mmgperformance://huawei-health/callback" + window.location.search;
+    document.getElementById("volver").setAttribute("href", destino);
+    // Chrome puede exigir un toque del usuario para abrir otra app: el botón de arriba es el plan B.
+    window.location.replace(destino);
+  </script>
+</body>
+</html>
